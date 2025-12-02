@@ -84,8 +84,8 @@
             <div class="flex justify-between items-center py-4">
                 <!-- Logo -->
                 <div class="flex items-center space-x-3">
-                    <img src="{{ asset('images/icon.png') }}" alt="Play Icon" class="brand-icon-img h-12 w-12">
-                    <h1 class="text-xl font-bold text-white">DriGem</h1>
+                    
+                    <h1 class="text-xl font-bold text-white">Paw Gaming Shop</h1>
                 </div>
 
                 <!-- Navigation Links -->

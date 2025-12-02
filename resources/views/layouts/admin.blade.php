@@ -34,8 +34,8 @@
                     <i class="fas fa-bars text-xl"></i>
                 </button>
                 <a class="flex items-center space-x-2 font-bold text-xl" href="{{ route('admin.home') }}">
-                    <img src="{{ asset('images/icon.png') }}" alt="Play Icon" class="w-10 h-10">
-                    <span>DriGem Admin</span>
+                   
+                    <span>Admin</span>
                 </a>
             </div>
             <div class="relative" x-data="{ open: false }">

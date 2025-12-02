@@ -3,19 +3,20 @@
 @section('title', 'Login')
 
 @section('content')
-    <div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-red-200 to-red-100 px-4 py-10">
+    <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-500 via-pink-700 to-purple-900 px-4 py-10">
         <div
-            class="w-full max-w-4xl bg-white bg-opacity-10 rounded-3xl shadow-2xl backdrop-blur-sm flex flex-col md:flex-row overflow-hidden">
+            class="w-full max-w-4xl bg-[#0d0d0f] bg-opacity-80 border border-pink-600/40 rounded-3xl shadow-[0_0_25px_#ff2bd8] backdrop-blur-xl flex flex-col md:flex-row overflow-hidden">
 
             <!-- Kiri: Logo dan Branding -->
             <div class="md:w-1/2 bg-transparent p-10 flex flex-col justify-center items-center text-center">
-                <img src="{{ asset('images/icon.png') }}" alt="Play Icon" class="brand-icon-img w-20 h-20 mb-4">
-                <h2 class="text-3xl font-extrabold text-red-700">DriGem</h2>
+                
+                <h2 class="text-4xl font-extrabold text-pink-400 neon-glow tracking-wide">Paw Gaming Shop</h2>
+                <p class="text-pink-200 text-sm mt-2">Neon Gaming Marketplace</p>
             </div>
 
             <!-- Kanan: Form Login -->
-            <div class="md:w-1/2 bg-white bg-opacity-20 rounded-3xl p-10">
-                <h2 class="text-2xl font-bold text-center text-red-700 mb-8 uppercase">Login</h2>
+            <div class="md:w-1/2 bg-[#161619] bg-opacity-60 p-10">
+                <h2 class="text-3xl font-bold text-center text-pink-400 mb-8 uppercase neon-glow">Login</h2>
 
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
@@ -23,36 +24,36 @@
                     <!-- Email -->
                     <div class="mb-6">
                         <input id="email" type="email"
-                            class="w-full px-4 py-3 rounded-xl bg-white bg-opacity-30 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-red-400 @error('email') border border-red-500 @enderror"
+                            class="w-full px-4 py-3 rounded-xl bg-[#1c1c1e] border border-pink-500 text-white placeholder-gray-400 focus:ring-2 focus:ring-pink-400 @error('email') border-red-500 @enderror"
                             name="email" value="{{ old('email') }}" required autocomplete="email" autofocus
                             placeholder="Email">
                         @error('email')
-                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                            <span class="text-red-400 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <!-- Password -->
                     <div class="mb-6">
                         <input id="password" type="password"
-                            class="w-full px-4 py-3 rounded-xl bg-white bg-opacity-30 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-red-400 @error('password') border border-red-500 @enderror"
+                            class="w-full px-4 py-3 rounded-xl bg-[#1c1c1e] border border-pink-500 text-white placeholder-gray-400 focus:ring-2 focus:ring-pink-400 @error('password') border-red-500 @enderror"
                             name="password" required autocomplete="current-password" placeholder="Password">
                         @error('password')
-                            <span class="text-red-500 text-sm">{{ $message }}</span>
+                            <span class="text-red-400 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <!-- Tombol -->
                     <div class="mb-6">
                         <button type="submit"
-                            class="w-full bg-gradient-to-r from-red-400 to-red-500 hover:from-red-500 hover:to-red-600 text-white font-bold py-2.5 rounded-xl shadow-md transition-all duration-300">
+                            class="w-full bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white font-bold py-3 rounded-xl shadow-[0_0_15px_#ff2bd8] hover:scale-105 transition-all duration-300">
                             Login
                         </button>
                     </div>
 
                     <!-- Link Register -->
-                    <div class="text-center text-sm text-gray-700">
+                    <div class="text-center text-sm text-gray-300">
                         Don't have an account?
-                        <a href="{{ route('register') }}" class="text-red-600 font-semibold hover:underline">Register</a>
+                        <a href="{{ route('register') }}" class="text-pink-400 font-semibold hover:underline">Register</a>
                     </div>
                 </form>
             </div>

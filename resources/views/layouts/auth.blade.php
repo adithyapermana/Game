@@ -18,8 +18,8 @@
             <div class="flex items-center space-x-2">
                 <a class="brand-text flex items-center space-x-2 text-white font-bold text-xl"
                     href="{{ route('home') }}">
-                    <img src="{{ asset('images/icon.png') }}" alt="Play Icon" class="w-10 h-10">
-                    <span>DriGem</span>
+                   
+                    <span>Paw Gaming Shop</span>
                 </a>
             </div>
 
