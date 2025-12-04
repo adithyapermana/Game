@@ -1,93 +1,93 @@
 @extends('layouts.admin')
 
 @section('content')
-    <section class="min-h-screen p-6 bg-gradient-to-br from-pink-700 via-pink-900 to-fuchsia-800">
-        <div class="max-w-7xl mx-auto">
-            <!-- Header Section -->
-            <div class="flex justify-between items-center mb-8 bg-pink-100/10 backdrop-blur-xl p-6 rounded-xl shadow-lg border border-pink-400/30">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <section class="min-h-screen p-6 bg-[#0f172a] text-slate-100 relative overflow-hidden">
+        
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
                 <div>
-                    <h2 class="text-4xl font-extrabold text-pink-300 drop-shadow-[0_0_10px_#ff4dff] mb-2">Game Management</h2>
-                    <p class="text-pink-200 text-lg drop-shadow-[0_0_6px_#ff4dff]">Manage your game inventory</p>
+                    <h2 class="text-3xl font-black text-white tracking-tight mb-1">
+                        Game <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500">Management</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm">Kelola inventaris dan katalog produk game Anda.</p>
                 </div>
-                <a href="{{ route('produk.create') }}"
-                    class="px-6 py-3 bg-pink-600 hover:bg-fuchsia-600 transition-all duration-300 rounded-lg text-white font-semibold flex items-center gap-3 shadow-lg hover:shadow-pink-400/40 transform hover:scale-105 drop-shadow-[0_0_10px_#ff4dff]">
-                    <i class="fas fa-plus-circle text-lg"></i>
-                    <span>Add New Game</span>
+                <a href="{{ route('produk.create') }}" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white rounded-xl font-bold shadow-lg shadow-indigo-500/25 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2">
+                    <i class="fas fa-plus"></i> <span>Tambah Game</span>
                 </a>
             </div>
 
-            <!-- Table -->
-            <div class="bg-pink-100/10 backdrop-blur-xl rounded-xl overflow-hidden shadow-xl border border-pink-500/30">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full text-white">
-                        <thead class="bg-pink-800/50">
-                            <tr>
-                                <th class="px-6 py-4 text-left font-semibold">Image</th>
-                                <th class="px-6 py-4 text-left font-semibold">Code</th>
-                                <th class="px-6 py-4 text-left font-semibold">Name</th>
-                                <th class="px-6 py-4 text-left font-semibold">Price</th>
-                                <th class="px-6 py-4 text-left font-semibold">Category</th>
-                                <th class="px-6 py-4 text-left font-semibold">Stock</th>
-                                <th class="px-6 py-4 text-left font-semibold">Platform</th>
-                                <th class="px-6 py-4 text-left font-semibold">Actions</th>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900/50 border-b border-slate-700">
+                                <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Game Info</th>
+                                <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Harga</th>
+                                <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Kategori</th>
+                                <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Stok</th>
+                                <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Platform</th>
+                                <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider text-right">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-pink-500/20">
+                        <tbody class="divide-y divide-slate-700">
                             @forelse($produks as $produk)
-                                <tr class="hover:bg-pink-900/30 transition">
+                                <tr class="hover:bg-slate-700/30 transition-colors duration-200 group">
                                     <td class="px-6 py-4">
-                                        @if($produk->gambar)
-                                            <img src="{{ asset('storage/' . $produk->gambar) }}" alt="{{ $produk->nama }}"
-                                                class="w-24 h-24 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-200"
-                                                onerror="this.src='{{ asset('images/default-game.jpg') }}'">
-                                        @else
-                                            <div
-                                                class="w-24 h-24 rounded-lg bg-gradient-to-r from-pink-500 to-fuchsia-600 flex items-center justify-center shadow-lg">
-                                                <i class="fas fa-gamepad text-3xl text-white opacity-70"></i>
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-16 h-20 rounded-lg overflow-hidden flex-shrink-0 border border-slate-600 bg-slate-700">
+                                                @if($produk->gambar)
+                                                    <img src="{{ asset('storage/' . $produk->gambar) }}" alt="{{ $produk->nama }}" class="w-full h-full object-cover">
+                                                @else
+                                                    <div class="w-full h-full flex items-center justify-center"><i class="fas fa-image text-slate-500"></i></div>
+                                                @endif
                                             </div>
+                                            <div>
+                                                <div class="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors">{{ $produk->nama }}</div>
+                                                <span class="text-xs font-mono text-slate-500 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700 mt-1 inline-block">{{ $produk->kode_produk }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm font-bold text-amber-400">Rp {{ number_format($produk->harga, 0, ',', '.') }}</span></td>
+                                    <td class="px-6 py-4"><span class="px-3 py-1 bg-slate-700 text-slate-300 rounded-full text-xs font-medium border border-slate-600">{{ $produk->kategori->nama ?? 'Uncategorized' }}</span></td>
+                                    <td class="px-6 py-4">
+                                        @if($produk->stok > 0)
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> {{ $produk->stok }}</span>
+                                        @else
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Habis</span>
                                         @endif
                                     </td>
-                                    <td class="px-6 py-4">{{ $produk->kode_produk }}</td>
-                                    <td class="px-6 py-4 font-medium">{{ $produk->nama }}</td>
-                                    <td class="px-6 py-4 font-bold text-pink-300 text-lg drop-shadow-[0_0_6px_#ff4dff]">
-                                        Rp {{ number_format($produk->harga, 2, ',', '.') }}
-                                    </td>
                                     <td class="px-6 py-4">
-                                        <span class="px-4 py-1 bg-pink-600/40 border border-pink-400 rounded-full text-pink-200 capitalize font-medium">
-                                            {{ $produk->kategori->nama ?? '-' }}
-                                        </span>
+                                        <div class="flex items-center gap-2 text-sm text-slate-300">
+                                            <i class="fas fa-desktop"></i> {{ $produk->platform }}
+                                        </div>
                                     </td>
-                                    <td class="px-6 py-4">
-                                        <span class="px-4 py-1 rounded-full text-sm font-medium
-                                            @if($produk->stok > 10) bg-green-600/40 text-green-200
-                                            @elseif($produk->stok > 0) bg-yellow-600/40 text-yellow-200
-                                            @else bg-red-600/40 text-red-200 @endif">
-                                            {{ $produk->stok }} units
-                                        </span>
-                                    </td>
-                                    <td class="px-6 py-4 uppercase font-medium">{{ $produk->platform }}</td>
-                                    <td class="px-6 py-4 space-x-2">
-                                        <a href="{{ route('produk.edit', ['id' => $produk->id]) }}"
-                                            class="px-4 py-2 bg-fuchsia-600 hover:bg-fuchsia-700 transition duration-300 rounded-lg text-white inline-flex items-center gap-2 shadow-md hover:shadow-pink-500/40">
-                                            <i class="fas fa-edit"></i> Edit
-                                        </a>
 
-                                        <form action="{{ route('produk.destroy', $produk->id) }}" method="POST"
-                                            class="inline-block" id="deleteForm{{ $produk->id }}">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="button" onclick="confirmDelete({{ $produk->id }})"
-                                                class="px-4 py-2 bg-pink-700 hover:bg-pink-800 transition duration-300 rounded-lg text-white inline-flex items-center gap-2 shadow-md hover:shadow-red-500/40">
-                                                <i class="fas fa-trash-alt"></i> Delete
-                                            </button>
-                                        </form>
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <a href="{{ route('produk.edit', ['id' => $produk->id]) }}" class="w-8 h-8 rounded-lg bg-indigo-500/10 hover:bg-indigo-500 text-indigo-400 hover:text-white flex items-center justify-center transition-all duration-200" title="Edit">
+                                                <i class="fas fa-pencil-alt text-xs"></i>
+                                            </a>
+
+                                            <form action="{{ route('produk.destroy', $produk->id) }}" method="POST" id="deleteForm{{ $produk->id }}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button" onclick="confirmDelete('{{ $produk->id }}', '{{ $produk->nama }}')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white flex items-center justify-center transition-all duration-200" title="Hapus">
+                                                    <i class="fas fa-trash-alt text-xs"></i>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="8" class="text-center px-6 py-8 text-pink-200">
-                                        <i class="fas fa-gamepad text-4xl mb-3"></i>
-                                        <p class="text-lg">No games available.</p>
+                                    <td colspan="6" class="px-6 py-12 text-center text-slate-500">
+                                        <i class="fas fa-box-open text-2xl mb-2"></i>
+                                        <p>Tidak ada data produk.</p>
                                     </td>
                                 </tr>
                             @endforelse
@@ -98,16 +98,69 @@
         </div>
     </section>
 
-    <!-- Script Popup Delete -->
-    <script>
-        function confirmDelete(id) {
-            if (confirm('Are you sure you want to delete this game? This action cannot be undone.')) {
-                document.getElementById('deleteForm' + id).submit();
-                setTimeout(() => {
-                    alert('Produk berhasil dihapus!');
-                }, 300); 
-            }
-        }
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <script>
+        function confirmDelete(id, productName) {
+            Swal.fire({
+                title: 'Hapus Game?',
+                text: "Anda akan menghapus \"" + productName + "\". Data yang dihapus tidak dapat dikembalikan!",
+                icon: 'warning',
+                
+                // Styling Dark Mode Custom
+                background: '#1e293b', // Slate 800
+                color: '#f8fafc',      // Slate 50
+                iconColor: '#f43f5e',  // Rose 500
+                
+                showCancelButton: true,
+                confirmButtonColor: '#e11d48', // Rose 600
+                cancelButtonColor: '#475569',  // Slate 600
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal',
+                
+                // Animasi
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                },
+                
+                // Custom Rounded Corners
+                customClass: {
+                    popup: 'rounded-2xl border border-slate-700 shadow-2xl',
+                    confirmButton: 'rounded-xl px-6 py-2.5 font-bold shadow-lg',
+                    cancelButton: 'rounded-xl px-6 py-2.5 font-bold'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Submit form jika dikonfirmasi
+                    document.getElementById('deleteForm' + id).submit();
+                }
+            })
+        }
+
+        // Optional: Flash Message Success dengan SweetAlert Toast
+        @if(session('success'))
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                background: '#1e293b',
+                color: '#fff',
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
+            })
+
+            Toast.fire({
+                icon: 'success',
+                title: '{{ session('success') }}',
+                iconColor: '#34d399' // Emerald 400
+            })
+        @endif
+    </script>
 @endsection

@@ -2,130 +2,141 @@
 
 @section('content')
 
-<!-- Games Section -->
-<section id="games-section" class="py-16 bg-gradient-to-br from-pink-700 via-pink-900 to-fuchsia-800 text-white min-h-screen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="games-section" class="py-20 bg-[#0f172a] text-white min-h-screen relative overflow-hidden">
+    
+    <div class="absolute top-0 left-0 w-96 h-96 bg-indigo-500/30 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
 
-        <!-- Header -->
-        <div class="flex justify-between items-center mb-12 bg-pink-100/10 backdrop-blur-xl p-6 rounded-xl shadow-lg border border-pink-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-slate-700 pb-6">
             <div>
-                <h2 class="text-4xl font-extrabold text-pink-300 drop-shadow-[0_0_10px_#ff4dff]">Game</h2>
-                <p class="text-pink-200 text-lg drop-shadow-[0_0_6px_#ff4dff]">Terpopuler</p>
+                <span class="text-cyan-400 font-bold tracking-wider uppercase text-sm mb-2 block">Premium Marketplace</span>
+                <h2 class="text-5xl font-black text-white tracking-tight drop-shadow-lg">
+                    GAMER<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500">SHOP</span>
+                </h2>
             </div>
 
-            <div class="flex gap-4">
+            <div class="flex gap-3 mt-6 md:mt-0">
                 <a href="{{ route('transaksi.cart') }}"
-                    class="px-5 py-3 bg-pink-600 hover:bg-fuchsia-600 rounded-lg text-white font-semibold flex items-center gap-2 transition-all duration-300 shadow-lg hover:shadow-pink-400/40 hover:scale-105 drop-shadow-[0_0_10px_#ff4dff]">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Pembayaran</span>
+                    class="group relative px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-full text-white font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden shadow-lg">
+                    <span class="absolute inset-0 w-0 bg-cyan-600 transition-all duration-[250ms] ease-out group-hover:w-full opacity-20"></span>
+                    <i class="fas fa-shopping-cart text-cyan-400 group-hover:text-cyan-200"></i>
+                    <span>Keranjang</span>
                 </a>
 
                 <a href="{{ route('transaksi.library') }}"
-                    class="px-5 py-3 bg-fuchsia-600 hover:bg-pink-600 rounded-lg text-white font-semibold flex items-center gap-2 transition-all duration-300 shadow-lg hover:shadow-pink-400/40 hover:scale-105 drop-shadow-[0_0_10px_#ff4dff]">
-                    <i class="fas fa-book"></i>
-                    <span>Library</span>
+                    class="group relative px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-full text-white font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden shadow-lg">
+                    <span class="absolute inset-0 w-0 bg-indigo-600 transition-all duration-[250ms] ease-out group-hover:w-full opacity-20"></span>
+                    <i class="fas fa-layer-group text-indigo-400 group-hover:text-indigo-200"></i>
+                    <span>Library Saya</span>
                 </a>
             </div>
         </div>
 
         @if($produks->isNotEmpty())
-            <!-- Game Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="game-grid">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="game-grid">
                 @foreach($produks as $index => $produk)
-                    <div
-                        class="bg-pink-100/5 backdrop-blur-md rounded-xl overflow-hidden shadow-xl border border-pink-500/30 transform hover:scale-105 hover:shadow-pink-500/30 hover:drop-shadow-[0_0_12px_#ff4dff] transition-all duration-300 {{ $index > 5 ? 'hidden more-games' : '' }}">
+                    <div class="group relative h-[420px] rounded-2xl overflow-hidden bg-slate-800 border border-slate-700 shadow-xl transition-all duration-500 hover:shadow-cyan-500/20 hover:-translate-y-2 hover:border-cyan-500/50 {{ $index > 7 ? 'hidden more-games' : '' }}">
 
-                        <!-- IMG -->
-                        <div class="relative h-52 bg-pink-900/30">
+                        <div class="absolute inset-0 w-full h-full">
                             @if($produk->gambar)
                                 <img src="{{ asset('storage/' . $produk->gambar) }}" alt="{{ $produk->nama }}"
-                                     class="w-full h-full object-cover">
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             @else
-                                <div class="flex items-center justify-center h-full bg-gradient-to-r from-pink-600 to-fuchsia-700">
-                                    <i class="fas fa-gamepad text-5xl text-white opacity-70"></i>
+                                <div class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center">
+                                    <i class="fas fa-gamepad text-6xl text-slate-600"></i>
                                 </div>
                             @endif
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent opacity-90 group-hover:opacity-80 transition-opacity duration-300"></div>
+                        </div>
 
-                            <!-- Platform -->
-                            <span class="absolute top-3 left-3 bg-black/60 px-3 py-1 rounded-full text-xs flex items-center gap-1">
+                        <div class="absolute top-4 left-4 z-20">
+                            <span class="px-3 py-1 bg-slate-900/80 backdrop-blur-md border border-slate-600 rounded-lg text-xs font-bold text-white flex items-center gap-1 shadow-sm">
                                 @switch($produk->platform)
-                                    @case('Steam') <i class="fab fa-steam"></i>@break
-                                    @case('Epic Games') <i class="fas fa-gamepad"></i>@break
-                                    @case('PlayStation') <i class="fab fa-playstation"></i>@break
-                                    @case('Xbox') <i class="fab fa-xbox"></i>@break
-                                    @default <i class="fas fa-desktop"></i>
+                                    @case('Steam') <i class="fab fa-steam text-cyan-400"></i>@break
+                                    @case('Epic Games') <i class="fas fa-gamepad text-white"></i>@break
+                                    @case('PlayStation') <i class="fab fa-playstation text-blue-400"></i>@break
+                                    @case('Xbox') <i class="fab fa-xbox text-green-400"></i>@break
+                                    @default <i class="fas fa-desktop text-slate-400"></i>
                                 @endswitch
                                 {{ $produk->platform }}
                             </span>
-
-                            <!-- Stock -->
-                            <span class="absolute top-3 right-3 text-xs px-3 py-1 rounded-full font-semibold
-                                @if($produk->stok > 10) bg-green-600 @elseif($produk->stok > 0) bg-yellow-600 @else bg-red-600 @endif">
-                                @if($produk->stok > 10)
-                                    <i class="fas fa-check mr-1"></i>In Stock
-                                @elseif($produk->stok > 0)
-                                    <i class="fas fa-exclamation mr-1"></i>Low Stock
-                                @else
-                                    <i class="fas fa-times mr-1"></i>Out of Stock
-                                @endif
-                            </span>
                         </div>
 
-                        <!-- Card Body -->
-                        <div class="p-5">
-                            <div class="flex justify-between mb-3">
-                                <h3 class="text-xl font-bold text-pink-200">{{ $produk->nama }}</h3>
-                                <span class="text-xs bg-pink-700/70 px-2 py-1 rounded">{{ $produk->kode_produk }}</span>
-                            </div>
+                        <div class="absolute top-4 right-4 z-20">
+                            @if($produk->stok > 0)
+                                <div class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></div>
+                            @else
+                                <div class="w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e]"></div>
+                            @endif
+                        </div>
 
-                            <p class="text-pink-300 text-sm mb-3">{{ $produk->kategori->nama ?? 'Uncategorized' }}</p>
+                        <div class="absolute bottom-0 left-0 w-full p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="text-cyan-300 text-xs font-bold uppercase tracking-wider mb-1">{{ $produk->kategori->nama ?? 'Game' }}</p>
 
-                            <div class="flex justify-between items-center mb-4">
-                                <div class="text-xl font-extrabold text-pink-300 drop-shadow-[0_0_8px_#ff4dff]">
-                                    Rp {{ number_format($produk->harga, 0, ',', '.') }}
+                            <h3 class="text-xl font-bold text-white leading-tight mb-2 line-clamp-2 drop-shadow-md group-hover:text-cyan-100 transition-colors">
+                                {{ $produk->nama }}
+                            </h3>
+
+                            <div class="flex justify-between items-end border-b border-slate-600 pb-4 mb-4">
+                                <div>
+                                    <p class="text-xs text-slate-300 mb-0.5">Harga Terbaik</p>
+                                    <p class="text-2xl font-black text-amber-300 drop-shadow-sm">
+                                        Rp {{ number_format($produk->harga, 0, ',', '.') }}
+                                    </p>
                                 </div>
-                                <span class="text-sm text-pink-200">Stock: {{ $produk->stok }}</span>
+                                <div class="text-right">
+                                    <p class="text-xs text-slate-400">Sisa Stok</p>
+                                    <p class="text-sm font-medium text-white">{{ $produk->stok }} Key</p>
+                                </div>
                             </div>
 
-                            <!-- BUY BUTTON -->
                             @if($produk->stok > 0)
                                 @auth
                                     <form action="{{ route('transaksi.beli') }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="produk_id" value="{{ $produk->id }}">
                                         <button type="submit"
-                                            class="w-full px-4 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 rounded-lg font-semibold text-white transition-all duration-300 shadow-lg hover:shadow-orange-500/40">
-                                            <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                                            class="w-full py-3 rounded-xl font-bold text-sm bg-white text-slate-900 hover:bg-cyan-400 hover:text-white transition-all duration-300 shadow-lg flex justify-center items-center gap-2 group-hover:shadow-cyan-400/50">
+                                            <span>Beli Sekarang</span>
+                                            <i class="fas fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
                                         </button>
                                     </form>
                                 @else
                                     <a href="{{ route('login') }}"
-                                        class="block w-full px-4 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 rounded-lg font-semibold text-white text-center shadow-lg">
-                                        <i class="fas fa-sign-in-alt mr-2"></i>Login to Buy
+                                        class="block w-full py-3 rounded-xl font-bold text-sm bg-slate-700/50 backdrop-blur-md text-white border border-slate-500 hover:bg-white hover:text-slate-900 text-center transition-all duration-300">
+                                        Login
                                     </a>
                                 @endauth
                             @else
-                                <button disabled class="w-full px-4 py-2 bg-gray-600 text-gray-300 rounded-lg cursor-not-allowed">
-                                    <i class="fas fa-ban mr-1"></i>Out of Stock
+                                <button disabled class="w-full py-3 rounded-xl font-bold text-sm bg-slate-700 text-slate-400 cursor-not-allowed border border-slate-600">
+                                    Stok Habis
                                 </button>
                             @endif
                         </div>
+
                     </div>
                 @endforeach
             </div>
 
-            <!-- Load More -->
-            @if($produks->count() > 6)
-                <div class="text-center mt-10">
+            @if($produks->count() > 8)
+                <div class="flex justify-center mt-20">
                     <button id="load-more"
-                        class="px-8 py-3 bg-fuchsia-600 hover:bg-pink-600 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-pink-400/40 hover:scale-105 text-white drop-shadow-[0_0_10px_#ff4dff]">
-                        View All Games
+                        class="px-10 py-4 bg-slate-800 border border-slate-600 rounded-full text-white font-semibold hover:border-cyan-400 hover:text-cyan-400 hover:bg-slate-700 transition-all duration-300 tracking-wide shadow-md">
+                        MUAT LEBIH BANYAK
                     </button>
                 </div>
             @endif
 
         @else
-            <p class="text-center text-pink-200 text-lg">Belum ada produk tersedia.</p>
+            <div class="min-h-[400px] flex flex-col items-center justify-center border-2 border-dashed border-slate-700 rounded-3xl bg-slate-800/50 backdrop-blur-sm">
+                <div class="p-4 bg-slate-700 rounded-full mb-4">
+                    <i class="fas fa-search text-3xl text-slate-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Belum ada produk</h3>
+                <p class="text-slate-400 mt-2">Cek kembali nanti untuk update game terbaru.</p>
+            </div>
         @endif
 
     </div>
